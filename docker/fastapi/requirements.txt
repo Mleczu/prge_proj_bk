@@ -4,4 +4,4 @@ sqlalchemy
 geoalchemy2
 pandas
 geopandas
-psycopg2[binary]
+psycopg[binary]

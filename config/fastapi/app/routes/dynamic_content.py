@@ -1,12 +1,6 @@
-import os
 from fastapi import APIRouter
-from sqlalchemy import create_engine, text
-
-db_name = os.getenv("POSTGRES_DB")
-db_user = os.getenv("POSTGRES_USER")
-db_password = os.getenv("POSTGRES_PASSWORD")
-
-db_connection = create_engine(f'postgresql://{db_user}:{db_password}@postgis:5432/{db_name}')
+from sqlalchemy import text
+from app.config import db_connection
 
 router_get_users_from_database = APIRouter()
 

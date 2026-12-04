@@ -1,4 +1,4 @@
-create table public.users
+create table users
 (
     id       smallserial
         constraint id_pk
