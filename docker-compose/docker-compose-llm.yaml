@@ -1,0 +1,66 @@
+services:
+  ollama-llm:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_MAX_LOADED_MODELS=1
+      - OLLAMA_NUM_PARALLEL=1
+    restart: unless-stopped
+
+  ollama-init:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama-llm:11434
+      # Jeśli komp ma mało RAM (8 GB) lub 4 GB VRAM, zmieić model na: qwen2.5-coder:3b
+      CODER_MODEL: ${CODER_MODEL:-qwen2.5-coder:3b}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until ollama list >/dev/null 2>&1; do sleep 2; done
+        ollama pull "$${CODER_MODEL}"
+        ollama pull "$${EMBED_MODEL}"
+    depends_on:
+      - ollama-llm
+    restart: "no"
+
+  # Serwer Apache Tika do parsowania dokumentów PDF i DOCX
+  tika:
+    image: apache/tika:latest
+    container_name: tika_server
+    restart: unless-stopped
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: ollama_laptop_web_gui
+    ports:
+      - "4000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama-llm:11434
+      - ENABLE_RAG_WEB_SEARCH=True
+      - RAG_WEB_SEARCH_ENGINE=duckduckgo
+      - RAG_WEB_SEARCH_RESULT_COUNT=5
+      - ENABLE_RAG_FILE_SEARCH=True
+      - RAG_FILE_SEARCH_RESULT_COUNT=5
+
+      # Model wektorowy z Ollamy do przeszukiwania plików
+      - RAG_EMBEDDING_ENGINE=ollama
+      - RAG_EMBEDDING_MODEL=${EMBED_MODEL:-nomic-embed-text}
+      - RAG_OLLAMA_BASE_URL=http://ollama-llm:11434
+
+      # Integracja z serwerem Tika
+      - TIKA_SERVER_URL=http://tika:9998
+    volumes:
+      - open-webui-data:/app/backend/data
+    depends_on:
+      - ollama-llm
+      - tika
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  open-webui-data:
