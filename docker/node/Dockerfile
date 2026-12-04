@@ -10,4 +10,4 @@ COPY config/node/frontend .
 
 RUN CI=false
 
-RUN ["npm", "start"]
+CMD ["npm", "start"]
