@@ -1,10 +1,10 @@
 import {RouterProvider} from "react-router-dom";
-import Home from './routes/Home'
-import About from './routes/About'
-import Services from './routes/Services'
-import ListOfItems from "./routes/ListOfItems";
-import NewUser from "./routes/NewUser";
-import Map from "./routes/Map";
+import Home from './pages/Home'
+import About from './pages/About'
+import Services from './pages/Services'
+import ListOfItems from "./pages/ListOfItems";
+import NewUser from "./pages/NewUser";
+import Map from "./pages/Map";
 
 function App() {
   return (
