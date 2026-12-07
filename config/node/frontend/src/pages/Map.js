@@ -1,9 +1,10 @@
 import React from 'react';
+import MapComponent from '../components/MapComponent';
 
 function Map() {
     return (
         <div>
-            To jest strona z mapa
+            <MapComponent />
         </div>
     )
 }
