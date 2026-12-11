@@ -3,9 +3,7 @@ import MapComponent from '../components/MapComponent';
 
 function Map() {
     return (
-        <div>
-            <MapComponent />
-        </div>
+        <MapComponent />
     )
 }
 

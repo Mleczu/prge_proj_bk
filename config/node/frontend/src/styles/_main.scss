@@ -25,3 +25,21 @@
     }
   }
 }
+
+.mapComponent {
+  width: 100%;
+  height: 100%;
+}
+
+.service__buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  .service__button {
+    margin: 10px;
+    width: 200px;
+    height: 50px;
+  }
+}

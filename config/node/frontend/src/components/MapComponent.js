@@ -29,7 +29,7 @@ function MapComponent(props) {
         }, [])
 
     return (
-        <div className='mapComponent' ref={mapRef} style={{ height: '100vh' }}></div>
+        <div className='mapComponent' ref={mapRef}></div>
     );
 }
 
