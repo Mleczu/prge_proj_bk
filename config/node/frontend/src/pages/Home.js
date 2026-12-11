@@ -9,7 +9,15 @@ function Home() {
             <Typography className="home__subtitle">
                 Geoportal tematyczny poświęcony danym przestrzennym
             </Typography>
-            <Button component={Link} to="/services">Start</Button>
+            <Button
+                className="home__button"
+                component={Link}
+                to="/services"
+                variant="contained"
+                size="large"
+            >
+                Start
+            </Button>
         </div>
     )
 }

@@ -3,5 +3,25 @@
   color: $secondary-color;
   height: 100vh;
 
+  .home__button {
+    margin-top: 20px;
+  }
+
   @include flex-center;
+
+  // MD screens
+  @include respond(md) {
+    //background-color: $secondary-color;
+  }
+
+  // LG screens
+  @include respond(lg) {
+    //background-color: red;
+
+    .home__title {
+      //color: blue;
+      font-size: 40px;
+      font-weight: bold;
+    }
+  }
 }
