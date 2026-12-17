@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import OutlinedCard from "../components/UserCard";
 
 function ListOfItems() {
     const [users, setUsers] = useState([]);
@@ -18,12 +19,12 @@ function ListOfItems() {
 
             <div className={"listOfItems__listbox"}>
                 {
-                    users?.map(user =>
-                        <div className={"listOfItems__user"} key={user.id}>
-                            Name: {user.name},
-                            Posts: {user.posts},
-                            Location: {user.location}
-                        </div>
+                    users?.map(user => <OutlinedCard
+                        id={user.id}
+                        name={user.name}
+                        location={user.location}
+                        posts={user.posts}
+                    />
                     )
                 }
             </div>
