@@ -4,38 +4,46 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 
-export default function WeatherCard({name, location, posts}) {
+export default function WeatherCard({cisnienie, data_pomiaru, godzina_pomiaru, id_stacji, kierunek_wiatru, predkosc_wiatru, stacja, suma_opadu, temperatura, wilgotnosc_wzgledna}) {
   return (
-    <Box sx={{ minWidth: 275 }}>
+    <Box sx={{ width: '100%', height: '100%' }}>
       <Card
           variant="outlined"
-          name={name}
-          location={location}
-          posts={posts}
+          sx={{ height: '100%' }}
+          cisnienie={cisnienie}
+          data_pomiaru={data_pomiaru}
+          godzina_pomiaru={godzina_pomiaru}
+          id_stacji={id_stacji}
+          kierunek_wiatru={kierunek_wiatru}
+          predkosc_wiatru={predkosc_wiatru}
+          stacja={stacja}
+          suma_opadu={suma_opadu}
+          temperatura={temperatura}
+          wilgotnosc_wzgledna={wilgotnosc_wzgledna}
       >
           <CardContent>
-              <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
-                  Znajomy
-              </Typography>
-              <Typography variant="h5" component="div">
-                  {name}
+              <Typography variant={"h6"} component={"div"}>
+                  Stacja {stacja}
               </Typography>
               <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
-                  Przebywa w
-              </Typography>
-              <Typography variant="h5" component="div">
-                  {location}
+                  Temperatura: {temperatura || "Brak danych"} *C
               </Typography>
               <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
-                  Opublikował
+                  Ciśnienie: {cisnienie || "Brak danych"} hPa
               </Typography>
-              <Typography variant="h5" component="div">
-                  {posts} postów
+              <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
+                  Wiatr: {kierunek_wiatru || "Brak danych"}* {predkosc_wiatru ? ("predkosc " + predkosc_wiatru + " m/s") : ""}
+              </Typography>
+              <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
+                  Suma opadu: {suma_opadu || "Brak danych"}
+              </Typography>
+              <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
+                  Wilgotność względna: {wilgotnosc_wzgledna || "Brak danych"} %
+              </Typography>
+              <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
+                  Data pomiaru: {data_pomiaru || "Brak danych"} {godzina_pomiaru ? ("godz " + godzina_pomiaru) : ""}
               </Typography>
           </CardContent>
-          {/*<CardActions>*/}
-          {/*    <Button size="small">Learn More</Button>*/}
-          {/*</CardActions>*/}
       </Card>
     </Box>
   );
