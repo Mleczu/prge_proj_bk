@@ -5,6 +5,14 @@ import View from "ol/View";
 import OSM from 'ol/source/OSM';
 import {useGeographic} from 'ol/proj';
 import "ol/ol.css";
+import {TileWMS} from "ol/source";
+import VectorLayer from "ol/layer/Vector"
+import VectorSource from "ol/source/Vector";
+import GeoJSON from "ol/format/GeoJSON";
+import {Fill, Stroke, Style} from "ol/style";
+import LayerGroup from "ol/layer/Group";
+import LayerSwitcher from "ol-layerswitcher";
+import './MapComponent.css'
 
 function MapComponent(props) {
     const mapRef = useRef(null);
@@ -15,9 +23,62 @@ function MapComponent(props) {
             const map = new Map({
                 target: mapRef.current,
                 layers: [
+                    new LayerGroup({
+                        title: 'Mapa bazowa OSM',
+                        layers: [
+                            new TileLayer({
+                                source: new OSM(),
+                            }),
+                        ]
+                    }),
+
+                    // WMS KAFELKI
                     new TileLayer({
-                        source: new OSM(),
-                    })
+                        source: new TileWMS({
+                            url: 'http://localhost:9004/geoserver/prge/wms?',
+                            params: {
+                                'LAYERS': 'prge:budynki',
+                                'TILED': true
+                            }
+                        })
+                    }),
+                    // new TileLayer({
+                    //     source: new TileWMS({
+                    //         url: 'http://localhost:9004/geoserver/prge/wms?',
+                    //         params: {
+                    //             'LAYERS': 'prge:drogi',
+                    //             'TILED': true
+                    //         },
+                    //         serverType: 'geoserver',
+                    //         trantision: 0
+                    //     })
+                    // }),
+                    // new TileLayer({
+                    //     source: new TileWMS({
+                    //         url: 'http://localhost:9004/geoserver/prge/wms?',
+                    //         params: {
+                    //             'LAYERS': 'prge:tory',
+                    //             'TILED': true
+                    //         }
+                    //     })
+                    // }),
+                    // WFS KAFELKI
+                    // new VectorLayer({
+                    //     title: 'kafelki WFS',
+                    //     source: new VectorSource({
+                    //         format: new GeoJSON(),
+                    //         url: 'http://localhost:9004/geoserver/prge/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prge%3Adrogi&srsName=EPSG:4326&outputFormat=application%2Fjson'
+                    //     }),
+                    //     style: new Style({
+                    //         stroke: new Stroke({
+                    //             color: '#1b72e1',
+                    //             width: 2
+                    //         }),
+                    //         fill: new Fill({
+                    //             color: '#30507a'
+                    //         })
+                    //     })
+                    // })
                 ],
                 view: new View({
                     center: [21, 52],
@@ -25,7 +86,19 @@ function MapComponent(props) {
                 })
 
             });
-            return () => map.setTarget(null)
+
+            const layerSwitcher = new LayerSwitcher({
+                activationMode: 'click',
+                startActive: true,
+                groupSelectStyle: 'children',
+                reverse: true
+            })
+            map.addControl(layerSwitcher)
+
+            return () => {
+                map.removeControl(layerSwitcher)
+                map.setTarget(null)
+            }
         }, [])
 
     return (
